@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:STR-{##}",
+ "creation": "2025-12-23 15:24:43.265445",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "stream_name",
+  "status",
+  "column_break_omfj",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "stream_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stream Name",
+   "placeholder": "e.g., Science, Commerce, Arts",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "placeholder": "e.g., Physics, Chemistry, Biology, Mathematics"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nActive\nIn-active",
+   "placeholder": "Select Status",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_omfj",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-23 16:20:45.350333",
+ "modified_by": "Administrator",
+ "module": "Education",
+ "name": "Stream Master",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "stream_name"
+}

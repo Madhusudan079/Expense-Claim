@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:FH{##}",
+ "creation": "2025-12-31 16:26:28.353432",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "fee_head_name",
+  "fee_head_key",
+  "fee_structure_type",
+  "applied_status",
+  "select_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "fee_head_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fee Head Name",
+   "placeholder": "e.g., Tuition Fee,Lab Fee, Exam Fee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "fee_head_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Fee Head Key",
+   "placeholder": "e.g., tuitionFee, labFee, examFee",
+   "reqd": 1
+  },
+  {
+   "default": "School Fee",
+   "fieldname": "fee_structure_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Fee Structure Type",
+   "options": "\nSchool Fee\nHostel Fee",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "applied_status",
+   "fieldtype": "Check",
+   "label": "Applied Status"
+  },
+  {
+   "fieldname": "select_status",
+   "fieldtype": "Select",
+   "label": "Select Status",
+   "options": "\nActive\nIn-active",
+   "placeholder": "Select Status"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-31 16:35:21.784439",
+ "modified_by": "Administrator",
+ "module": "Education",
+ "name": "Fee Head",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

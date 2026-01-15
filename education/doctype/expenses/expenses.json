@@ -1,0 +1,78 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-07 12:40:46.560784",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "expense_date",
+  "expense_claim_type",
+  "description",
+  "proof",
+  "amount",
+  "project"
+ ],
+ "fields": [
+  {
+   "fieldname": "expense_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expense Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expense_claim_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Expense Claim Type",
+   "options": "\nTravel Expense\nLocal Conveyance\nFuel Expense\nHotel Accommodation\nFood / Meals Expense\nDaily Allowance (DA)\nMobile / Internet Expense\nOffice Supplies / Stationery\nClient / Site Visit Expense\nMiscellaneous Expense",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "proof",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Proof",
+   "make_attachment_public": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Amount",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-13 09:27:58.053034",
+ "modified_by": "Administrator",
+ "module": "Education",
+ "name": "Expenses",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

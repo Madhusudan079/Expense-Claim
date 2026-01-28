@@ -13,6 +13,13 @@ app_license = "GNU GPL V3"
 
 required_apps = ["erpnext"]
 
+doc_events = {
+    "Expense Claim": {
+        "on_update": "education.education.doctype.expense_claim.expense_claim.handle_item_on_status_change"
+    }
+}
+
+
 # Includes in <head>
 # ------------------
 

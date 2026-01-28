@@ -3,10 +3,30 @@
 
 import frappe
 from frappe.model.document import Document
-
+from frappe.utils import nowdate
 
 class ExpenseClaim(Document):
-	pass	
+    def validate(self):
+        self.check_duplicate_expense_claim()
+        
+    def check_duplicate_expense_claim(self):
+        for row in self.table_kndx:
+            filters = {
+                "expense_date": row.expense_date,
+                "amount": row.amount,
+                "parenttype": "Expense Claim",
+                "docstatus": ["!=", 2]
+            }
+
+            if self.name:
+                filters["parent"] = ["!=", self.name]
+
+            # frappe.log_error(str(filters), "Duplicate Claim Debug")
+
+            if frappe.db.exists("Expenses", filters):
+                frappe.throw(
+                    f"expense date {row.expense_date} and amount {row.amount} already claimed in another Expense Claim."
+                )
 
 @frappe.whitelist()
 def send_expense_mail(expense_name):
@@ -93,11 +113,20 @@ def send_expense_mail(expense_name):
 @frappe.whitelist()
 def approve_expense(expense_name):
     doc = frappe.get_doc("Expense Claim", expense_name)
+    
+    if doc.docstatus == 0:
+        doc.flags.ignore_permissions = True
+        
+    if not doc.clearnace_date:
+        doc.clearnace_date = nowdate()
 
     doc.approval_status = "Approved"
+    doc.select_hodc = "Approved"
     doc.approved_by = frappe.session.user
     doc.approval_date = frappe.utils.nowdate()
     doc.save(ignore_permissions=True)
+    
+    frappe.db.commit()
 
     # Mail to employee
     frappe.sendmail(
@@ -120,8 +149,10 @@ def reject_expense(expense_name, reason):
     doc = frappe.get_doc("Expense Claim", expense_name)
 
     doc.approval_status = "Rejected"
+    doc.select_hodc = "Rejected"
     doc.rejection_reason = reason
     doc.save(ignore_permissions=True)
+    doc.submit()
 
     # Mail to employee
     frappe.sendmail(
@@ -138,3 +169,40 @@ def reject_expense(expense_name, reason):
     )
 
     return {"status": "rejected"}
+
+def handle_item_on_status_change(doc, method):
+
+    # 🟢 CASE 1: Approved → Item create
+    if doc.approval_status == "Approved":
+
+        # Agar item pehle se bana hai to kuch mat karo
+        if frappe.db.exists("Item", {"item_code": doc.name}):
+            return
+
+        item = frappe.new_doc("Item")
+        item.item_code = doc.name
+        item.item_name = f"Expense - {doc.name}"
+        item.item_group = "Expenses"
+        item.is_stock_item = 0
+        item.stock_uom = "Nos"
+
+        item.insert(ignore_permissions=True)
+
+        frappe.db.set_value(
+            "Expense Claim",
+            doc.name,
+            "item",
+            item.name
+        )
+
+    # 🔴 CASE 2: Rejected → Item delete
+    elif doc.approval_status == "Rejected":
+
+        if doc.item:
+            frappe.delete_doc("Item", doc.item, force=1)
+            frappe.db.set_value(
+                "Expense Claim",
+                doc.name,
+                "item",
+                None
+            )

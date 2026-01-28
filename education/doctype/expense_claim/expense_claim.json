@@ -15,8 +15,26 @@
   "column_break_fwns",
   "expenses_approver",
   "approval_status",
+  "item",
   "expenses_section",
-  "table_kndx"
+  "table_kndx",
+  "accounting_tab",
+  "account_details_section",
+  "posting_date",
+  "payable_account",
+  "payable_amount",
+  "column_break_heen",
+  "clearnace_date",
+  "remark",
+  "accounting_dimension_section",
+  "project",
+  "column_break_wuxs",
+  "cost_center",
+  "more_info_tab",
+  "status_section",
+  "select_hodc",
+  "task",
+  "amended_from"
  ],
  "fields": [
   {
@@ -51,9 +69,8 @@
   },
   {
    "fieldname": "expenses_approver",
-   "fieldtype": "Link",
+   "fieldtype": "Data",
    "label": "Expenses Approver",
-   "options": "User",
    "reqd": 1
   },
   {
@@ -86,12 +103,116 @@
    "label": "Naming Series",
    "options": "EXP-.YYYY.-",
    "reqd": 1
+  },
+  {
+   "fieldname": "accounting_tab",
+   "fieldtype": "Tab Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "account_details_section",
+   "fieldtype": "Section Break",
+   "label": "Account Details"
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payable_account",
+   "fieldtype": "Link",
+   "label": "Payable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "column_break_heen",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clearnace_date",
+   "fieldtype": "Date",
+   "label": "Clearnace Date"
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Long Text",
+   "label": "Remark"
+  },
+  {
+   "fieldname": "accounting_dimension_section",
+   "fieldtype": "Section Break",
+   "label": "Accounting Dimension"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "column_break_wuxs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "more_info_tab",
+   "fieldtype": "Tab Break",
+   "label": "More Info",
+   "options": "\nDraft\nApproved\nRejected"
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "select_hodc",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nDraft\nApproved\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Task",
+   "options": "Task"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Expense Claim",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payable_amount",
+   "fieldtype": "Data",
+   "label": "Payable Amount"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-15 15:23:43.859271",
+ "modified": "2026-01-22 16:29:34.385917",
  "modified_by": "Administrator",
  "module": "Education",
  "name": "Expense Claim",
